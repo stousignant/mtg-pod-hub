@@ -8,7 +8,7 @@ default:
     @just --list
 
 # Everything CI runs: lint, format check, tests, production build
-check: lint fmt-check test build
+check: lint fmt-check coverage build
 
 # Run ESLint
 lint:
@@ -22,7 +22,11 @@ fmt-check:
 fmt:
     npm run format
 
-# Run the unit tests once
+# Unit tests with coverage, exactly as CI runs them
+coverage:
+    {{test_env}} npm run test:coverage
+
+# Run the unit tests once (fast edit loop)
 test:
     {{test_env}} npm run test
 
